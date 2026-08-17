@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Luxé Nails Beauty Studio — Tu belleza, nuestra pasión</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --black: #080808;
+  --dark: #0E0E0E;
+  --dark2: #141414;
+  --dark3: #1C1C1C;
+  --pink: #D4679A;
+  --pink2: #E882B2;
+  --pink-light: #F0B8D4;
+  --pink-glow: rgba(212,103,154,0.2);
+  --white: #FFFFFF;
+  --cream: #FAF5F0;
+  --gray: #888888;
+  --light: #C8C8C8;
+  --gold: #C9A84C;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--black);color:var(--white);font-family:'DM Sans',sans-serif;overflow-x:hidden;}
+::-webkit-scrollbar{width:3px;}
+::-webkit-scrollbar-track{background:var(--black);}
+::-webkit-scrollbar-thumb{background:var(--pink);}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;width:100%;z-index:200;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:16px 60px;
+  background:rgba(8,8,8,0.95);
+  border-bottom:1px solid rgba(212,103,154,0.1);
+  backdrop-filter:blur(20px);
+}
+.nav-logo{display:flex;align-items:center;gap:12px;}
+.nav-logo-icon{
+  width:38px;height:38px;
+  border:1px solid rgba(212,103,154,0.4);
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;
+}
+.nav-logo-text .l1{
+  font-family:'Cormorant Garamond',serif;
+  font-size:20px;font-weight:600;
+  letter-spacing:3px;text-transform:uppercase;
+  color:var(--white);line-height:1;
+}
+.nav-logo-text .l1 span{color:var(--pink);}
+.nav-logo-text .l2{
+  font-size:8px;letter-spacing:4px;text-transform:uppercase;
+  color:var(--gray);
+}
+.nav-links{display:flex;gap:28px;list-style:none;}
+.nav-links a{
+  color:var(--light);text-decoration:none;
+  font-size:12px;font-weight:500;
+  letter-spacing:1px;text-transform:uppercase;
+  transition:color 0.2s;
+}
+.nav-links a.active{color:var(--pink);}
+.nav-links a:hover{color:var(--pink);}
+.nav-right{display:flex;align-items:center;gap:14px;}
+.btn-reserva-nav{
+  background:var(--pink);color:var(--white);
+  border:none;padding:10px 24px;border-radius:30px;
+  font-family:'DM Sans',sans-serif;
+  font-size:12px;font-weight:600;
+  letter-spacing:1px;text-transform:uppercase;
+  cursor:pointer;transition:all 0.3s;
+}
+.btn-reserva-nav:hover{background:var(--pink2);transform:translateY(-1px);}
+.nav-menu-icon{
+  background:none;border:none;color:var(--light);
+  cursor:pointer;
+}
+
+/* ── HERO ── */
+#inicio{
+  min-height:100vh;
+  display:grid;grid-template-columns:1fr 1fr;
+  position:relative;overflow:hidden;
+}
+.hero-left{
+  display:flex;flex-direction:column;justify-content:center;
+  padding:120px 60px 80px;
+  position:relative;z-index:2;
+}
+/* glow decorativo */
+.hero-left::before{
+  content:'';position:absolute;
+  bottom:-100px;left:-80px;
+  width:400px;height:400px;border-radius:50%;
+  background:var(--pink-glow);
+  filter:blur(80px);pointer-events:none;
+}
+
+.hero-eyebrow{
+  font-size:10px;letter-spacing:4px;text-transform:uppercase;
+  color:var(--pink);font-weight:600;margin-bottom:20px;
+  animation:fadeUp 0.5s 0.1s both;
+}
+.hero-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(44px,6vw,72px);
+  font-weight:300;line-height:1.15;
+  margin-bottom:20px;
+  animation:fadeUp 0.6s 0.2s both;
+}
+.hero-title em{
+  font-style:italic;font-weight:400;
+  color:var(--pink);
+}
+.hero-desc{
+  font-size:14px;line-height:1.8;
+  color:var(--gray);max-width:400px;
+  font-weight:300;margin-bottom:36px;
+  animation:fadeUp 0.5s 0.35s both;
+}
+.hero-btns{
+  display:flex;gap:14px;flex-wrap:wrap;
+  margin-bottom:36px;
+  animation:fadeUp 0.5s 0.5s both;
+}
+.btn-pink-fill{
+  background:var(--pink);color:var(--white);
+  border:none;padding:13px 28px;border-radius:30px;
+  font-family:'DM Sans',sans-serif;
+  font-size:13px;font-weight:600;
+  letter-spacing:0.5px;
+  cursor:pointer;transition:all 0.3s;
+  display:flex;align-items:center;gap:8px;
+  box-shadow:0 4px 20px var(--pink-glow);
+}
+.btn-pink-fill:hover{background:var(--pink2);transform:translateY(-2px);box-shadow:0 8px 28px var(--pink-glow);}
+.btn-ghost-dark{
+  background:transparent;color:var(--white);
+  border:1px solid rgba(255,255,255,0.2);
+  padding:13px 28px;border-radius:30px;
+  font-family:'DM Sans',sans-serif;
+  font-size:13px;font-weight:500;
+  cursor:pointer;transition:all 0.3s;
+  display:flex;align-items:center;gap:8px;
+}
+.btn-ghost-dark:hover{border-color:var(--pink);color:var(--pink);}
+
+.hero-social-proof{
+  display:flex;align-items:center;gap:14px;
+  animation:fadeUp 0.5s 0.65s both;
+}
+.proof-avatars{display:flex;}
+.proof-avatar{
+  width:32px;height:32px;border-radius:50%;
+  border:2px solid var(--black);
+  object-fit:cover;margin-left:-8px;
+  background:var(--dark3);
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;
+}
+.proof-avatar:first-child{margin-left:0;}
+.proof-text p{font-size:12px;color:var(--gray);}
+.proof-text strong{font-size:13px;color:var(--white);display:block;}
+.proof-stars{color:var(--pink);font-size:13px;letter-spacing:1px;}
+
+.hero-right{
+  position:relative;overflow:hidden;
+}
+.hero-right-img{
+  width:100%;height:100%;
+  object-fit:cover;object-position:center top;
+  filter:brightness(0.8) saturate(1.1);
+}
+/* halo rosa circular */
+.hero-halo{
+  position:absolute;
+  top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  width:70%;aspect-ratio:1;border-radius:50%;
+  border:1px solid rgba(212,103,154,0.3);
+  box-shadow:0 0 60px var(--pink-glow), inset 0 0 60px var(--pink-glow);
+  pointer-events:none;z-index:1;
+  animation:haloPulse 3s ease-in-out infinite;
+}
+@keyframes haloPulse{0%,100%{opacity:0.5;transform:translate(-50%,-50%) scale(1);}50%{opacity:1;transform:translate(-50%,-50%) scale(1.02);}}
+.hero-right::before{
+  content:'';position:absolute;inset:0;z-index:1;
+  background:linear-gradient(to right, var(--black) 0%, transparent 15%);
+}
+.hero-right::after{
+  content:'';position:absolute;inset:0;z-index:1;
+  background:linear-gradient(to top, var(--black) 0%, transparent 30%);
+}
+/* badge circular */
+.hero-badge-circle{
+  position:absolute;bottom:60px;right:50px;z-index:3;
+  width:90px;height:90px;border-radius:50%;
+  border:1px solid rgba(212,103,154,0.4);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;
+  font-size:9px;font-weight:600;letter-spacing:1px;
+  text-transform:uppercase;color:var(--pink-light);
+  line-height:1.4;
+  animation:rotateSlow 12s linear infinite;
+  background:rgba(8,8,8,0.6);backdrop-filter:blur(8px);
+}
+@keyframes rotateSlow{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+.badge-ll{
+  font-family:'Cormorant Garamond',serif;
+  font-size:22px;font-weight:600;font-style:italic;
+  color:var(--pink);display:block;margin-bottom:2px;
+  animation:rotateSlow 12s linear infinite reverse;
+}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+
+/* ── FEATURES BAR ── */
+.feat-bar{
+  background:var(--dark2);
+  border-top:1px solid rgba(212,103,154,0.1);
+  border-bottom:1px solid rgba(212,103,154,0.1);
+  display:grid;grid-template-columns:repeat(4,1fr);
+}
+.feat-item{
+  padding:24px 32px;
+  border-right:1px solid rgba(255,255,255,0.05);
+  display:flex;align-items:center;gap:14px;
+  transition:background 0.3s;
+}
+.feat-item:last-child{border-right:none;}
+.feat-item:hover{background:rgba(212,103,154,0.04);}
+.feat-icon-wrap{
+  width:44px;height:44px;border-radius:50%;
+  border:1px solid rgba(212,103,154,0.2);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--pink);flex-shrink:0;font-size:18px;
+}
+.feat-item h4{font-size:13px;font-weight:700;color:var(--white);margin-bottom:2px;}
+.feat-item p{font-size:11px;color:var(--gray);}
+
+/* ── SERVICIOS ── */
+#servicios{padding:90px 60px;background:var(--black);}
+.servicios-layout{
+  display:grid;grid-template-columns:280px 1fr;
+  gap:60px;align-items:start;
+}
+.servicios-left .sec-tag{
+  font-size:10px;letter-spacing:4px;text-transform:uppercase;
+  color:var(--pink);font-weight:600;margin-bottom:12px;
+}
+.servicios-left h2{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(32px,4vw,48px);
+  font-weight:300;line-height:1.2;
+  margin-bottom:28px;
+}
+.servicios-left h2 em{font-style:italic;color:var(--pink);}
+.btn-ver-servicios{
+  background:none;border:1px solid rgba(255,255,255,0.15);
+  color:var(--white);padding:12px 24px;border-radius:30px;
+  font-family:'DM Sans',sans-serif;
+  font-size:12px;font-weight:600;
+  letter-spacing:1px;text-transform:uppercase;
+  cursor:pointer;transition:all 0.3s;
+  display:flex;align-items:center;gap:8px;
+}
+.btn-ver-servicios:hover{border-color:var(--pink);color:var(--pink);}
+
+.servicios-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:3px;
+}
+.serv-card{
+  position:relative;overflow:hidden;
+  cursor:pointer;border-radius:4px;
+}
+.serv-card-img{
+  width:100%;aspect-ratio:3/4;
+  object-fit:cover;
+  filter:brightness(0.7) saturate(0.8);
+  transition:all 0.5s;
+}
+.serv-card:hover .serv-card-img{
+  filter:brightness(0.5) saturate(0.6);
+  transform:scale(1.05);
+}
+.serv-card-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top, rgba(8,8,8,0.9) 0%, transparent 50%);
+}
+.serv-card-content{
+  position:absolute;bottom:0;left:0;right:0;
+  padding:20px 16px;
+}
+.serv-card-content h3{
+  font-size:14px;font-weight:700;
+  text-transform:uppercase;letter-spacing:1px;
+  color:var(--white);margin-bottom:4px;
+}
+.serv-card-content p{font-size:11px;color:rgba(255,255,255,0.55);line-height:1.4;}
+/* segunda fila de servicios */
+.servicios-grid-2{
+  display:grid;grid-template-columns:1fr repeat(4,1fr);
+  gap:3px;margin-top:3px;
+}
+.serv-neon{
+  border-radius:4px;overflow:hidden;
+  position:relative;
+}
+.serv-neon img{
+  width:100%;height:100%;object-fit:cover;
+  filter:brightness(0.6);
+}
+.serv-neon::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(212,103,154,0.3),transparent);
+}
+
+/* ── PROMOCIONES ── */
+#promos{
+  padding:80px 60px;
+  background:var(--dark);
+}
+.promos-layout{
+  display:grid;grid-template-columns:280px 1fr;
+  gap:60px;align-items:center;
+}
+.promos-left .sec-tag{
+  font-size:10px;letter-spacing:4px;text-transform:uppercase;
+  color:var(--pink);font-weight:600;margin-bottom:12px;
+}
+.promos-left h2{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(28px,3.5vw,42px);
+  font-weight:300;line-height:1.2;
+  margin-bottom:8px;
+}
+.promos-left h2 em{font-style:italic;color:var(--pink);}
+
+.promos-slider{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:16px;
+  position:relative;
+}
+.promo-card{
+  background:var(--dark2);
+  border-radius:12px;overflow:hidden;
+  border:1px solid rgba(255,255,255,0.06);
+  cursor:pointer;transition:all 0.3s;
+  position:relative;
+}
+.promo-card:hover{
+  border-color:rgba(212,103,154,0.3);
+  transform:translateY(-4px);
+  box-shadow:0 12px 32px rgba(0,0,0,0.4);
+}
+.promo-card-img{
+  width:100%;height:160px;
+  object-fit:cover;
+  filter:brightness(0.8) saturate(0.9);
+  transition:transform 0.4s;
+}
+.promo-card:hover .promo-card-img{transform:scale(1.05);}
+.promo-card-body{padding:20px;}
+.promo-label{
+  font-size:10px;letter-spacing:2px;text-transform:uppercase;
+  color:var(--pink);font-weight:600;margin-bottom:6px;
+}
+.promo-name{
+  font-family:'Cormorant Garamond',serif;
+  font-size:18px;font-weight:600;
+  color:var(--white);margin-bottom:4px;
+}
+.promo-desc{font-size:11px;color:var(--gray);margin-bottom:14px;}
+.promo-prices{display:flex;align-items:baseline;gap:10px;margin-bottom:8px;}
+.promo-price-new{
+  font-family:'Cormorant Garamond',serif;
+  font-size:28px;font-weight:600;color:var(--white);
+}
+.promo-price-old{font-size:13px;color:var(--gray);text-decoration:line-through;}
+.promo-save{
+  display:inline-block;
+  background:rgba(212,103,154,0.15);
+  color:var(--pink);
+  font-size:10px;font-weight:700;
+  padding:2px 8px;border-radius:2px;
+  letter-spacing:0.5px;
+}
+
+/* ── GALERÍA INSTAGRAM ── */
+#galeria{
+  padding:80px 60px;
+  background:var(--black);
+}
+.galeria-header{
+  display:grid;grid-template-columns:280px 1fr;
+  gap:60px;align-items:center;
+  margin-bottom:40px;
+}
+.galeria-header .sec-tag{
+  font-size:10px;letter-spacing:4px;text-transform:uppercase;
+  color:var(--pink);font-weight:600;margin-bottom:12px;
+}
+.galeria-header h2{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(28px,3.5vw,42px);
+  font-weight:300;line-height:1.2;margin-bottom:16px;
+}
+.btn-insta{
+  background:none;border:none;
+  color:var(--pink);
+  font-family:'DM Sans',sans-serif;
+  font-size:12px;font-weight:700;
+  letter-spacing:2px;text-transform:uppercase;
+  cursor:pointer;
+  display:flex;align-items:center;gap:8px;
+  padding:0;transition:gap 0.2s;
+}
+.btn-insta:hover{gap:14px;}
+
+.galeria-grid{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:4px;
+}
+.gal-item{
+  aspect-ratio:1;overflow:hidden;
+  position:relative;cursor:pointer;border-radius:3px;
+}
+.gal-item img{
+  width:100%;height:100%;object-fit:cover;
+  filter:brightness(0.85) saturate(0.9);
+  transition:all 0.4s;
+}
+.gal-item:hover img{
+  filter:brightness(1) saturate(1.2);
+  transform:scale(1.06);
+}
+.gal-item::after{
+  content:'♥';
+  position:absolute;inset:0;
+  display:flex;align-items:center;justify-content:center;
+  font-size:28px;color:var(--pink);
+  background:rgba(8,8,8,0.5);
+  opacity:0;transition:opacity 0.3s;
+}
+.gal-item:hover::after{opacity:1;}
+
+/* ── FOOTER ── */
+footer{
+  background:var(--dark2);
+  border-top:1px solid rgba(212,103,154,0.1);
+  padding:60px 60px 24px;
+}
+.footer-grid{
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr 1.5fr 1.5fr;
+  gap:40px;
+  margin-bottom:48px;
+}
+.f-brand .f-logo{
+  display:flex;align-items:center;gap:10px;margin-bottom:14px;
+}
+.f-brand .f-logo-icon{
+  width:36px;height:36px;border-radius:50%;
+  border:1px solid rgba(212,103,154,0.3);
+  display:flex;align-items:center;justify-content:center;font-size:14px;
+}
+.f-brand .f-logo-name{
+  font-family:'Cormorant Garamond',serif;
+  font-size:18px;font-weight:600;letter-spacing:2px;
+  text-transform:uppercase;
+}
+.f-brand .f-logo-name span{color:var(--pink);}
+.f-brand .f-logo-sub{font-size:8px;letter-spacing:3px;text-transform:uppercase;color:var(--gray);}
+.f-brand p{font-size:13px;color:var(--gray);line-height:1.8;margin-bottom:20px;max-width:220px;}
+.f-socials{display:flex;gap:12px;}
+.f-social{
+  width:34px;height:34px;border-radius:50%;
+  border:1px solid rgba(255,255,255,0.1);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--gray);font-size:14px;text-decoration:none;
+  transition:all 0.2s;
+}
+.f-social:hover{border-color:var(--pink);color:var(--pink);}
+.f-col h4{
+  font-size:9px;letter-spacing:3px;text-transform:uppercase;
+  color:var(--pink);margin-bottom:16px;font-weight:600;
+}
+.f-col a,.f-col p{
+  font-size:13px;color:var(--gray);
+  text-decoration:none;display:block;line-height:2.2;
+  transition:color 0.2s;
+}
+.f-col a:hover{color:var(--white);}
+.f-contact-item{
+  display:flex;align-items:flex-start;gap:10px;
+  margin-bottom:10px;
+}
+.f-contact-item svg{color:var(--pink);flex-shrink:0;margin-top:3px;}
+.f-contact-item p{font-size:12px;color:var(--gray);line-height:1.6;}
+.f-newsletter-form{
+  display:flex;gap:0;margin-top:12px;
+}
+.f-newsletter-form input{
+  flex:1;background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.1);
+  border-right:none;
+  color:var(--white);padding:10px 14px;
+  font-family:'DM Sans',sans-serif;font-size:12px;
+  outline:none;border-radius:2px 0 0 2px;
+}
+.f-newsletter-form input::placeholder{color:var(--gray);}
+.f-newsletter-form button{
+  background:var(--pink);color:#fff;border:none;
+  padding:10px 14px;border-radius:0 2px 2px 0;
+  cursor:pointer;transition:background 0.2s;
+}
+.f-newsletter-form button:hover{background:var(--pink2);}
+
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,0.05);
+  padding-top:20px;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.footer-bottom p{font-size:11px;color:var(--gray);}
+.footer-bottom span{color:var(--pink);}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1100px){
+  .servicios-grid{grid-template-columns:repeat(2,1fr);}
+  .servicios-grid-2{grid-template-columns:repeat(2,1fr);}
+  .promos-slider{grid-template-columns:repeat(2,1fr);}
+  .galeria-grid{grid-template-columns:repeat(3,1fr);}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:900px){
+  nav{padding:12px 20px;}
+  .nav-links{display:none;}
+  #inicio{grid-template-columns:1fr;}
+  .hero-right{height:60vw;}
+  .hero-left{padding:90px 20px 60px;}
+  .feat-bar{grid-template-columns:1fr 1fr;}
+  #servicios,#promos,#galeria{padding:60px 20px;}
+  .servicios-layout,.promos-layout,.galeria-header{grid-template-columns:1fr;}
+  .servicios-grid{grid-template-columns:repeat(2,1fr);}
+  .servicios-grid-2{grid-template-columns:repeat(2,1fr);}
+  .promos-slider{grid-template-columns:1fr;}
+  .galeria-grid{grid-template-columns:repeat(3,1fr);}
+  footer{padding:48px 20px 20px;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+  .footer-bottom{flex-direction:column;gap:8px;text-align:center;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">
+    <div class="nav-logo-icon">💅</div>
+    <div class="nav-logo-text">
+      <p class="l1">Luxé <span>Nails</span></p>
+      <p class="l2">Beauty Studio</p>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#inicio" class="active">Inicio</a></li>
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#galeria">Galería</a></li>
+    <li><a href="#promos">Promociones</a></li>
+    <li><a href="#footer">Nosotros</a></li>
+    <li><a href="#footer">Contacto</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="btn-reserva-nav" onclick="document.getElementById('promos').scrollIntoView({behavior:'smooth'})">Reservar Cita</button>
+    <button class="nav-menu-icon">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="inicio">
+  <div class="hero-left">
+    <p class="hero-eyebrow">Más que un salón, una experiencia</p>
+    <h1 class="hero-title">
+      Tu belleza,<br>
+      nuestra <em>pasión</em>
+    </h1>
+    <p class="hero-desc">En Luxé Nails Beauty Studio realzamos tu esencia con servicios de alta calidad en uñas, pestañas, cejas y cuidado personal.</p>
+    <div class="hero-btns">
+      <button class="btn-pink-fill" onclick="document.getElementById('promos').scrollIntoView({behavior:'smooth'})">
+        Reserva tu Cita →
+      </button>
+      <button class="btn-ghost-dark" onclick="document.getElementById('servicios').scrollIntoView({behavior:'smooth'})">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+        Ver Servicios
+      </button>
+    </div>
+    <div class="hero-social-proof">
+      <div class="proof-avatars">
+        <div class="proof-avatar">👩</div>
+        <div class="proof-avatar">👩‍🦱</div>
+        <div class="proof-avatar">👩‍🦰</div>
+        <div class="proof-avatar">👩‍🦳</div>
+      </div>
+      <div class="proof-text">
+        <div class="proof-stars">★★★★★</div>
+        <strong>+500 Clientas Felices</strong>
+        <p>Nos recomiendan siempre</p>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img class="hero-right-img" src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=900&q=80" alt="Uñas de lujo">
+    <div class="hero-halo"></div>
+    <div class="hero-badge-circle">
+      <span class="badge-ll">LL</span>
+      <span>Belleza<br>que se<br>siente</span>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES BAR -->
+<div class="feat-bar">
+  <div class="feat-item">
+    <div class="feat-icon-wrap">💎</div>
+    <div><h4>Productos Premium</h4><p>Calidad garantizada</p></div>
+  </div>
+  <div class="feat-item">
+    <div class="feat-icon-wrap">✨</div>
+    <div><h4>Estilistas Expertas</h4><p>Apasionadas por la belleza</p></div>
+  </div>
+  <div class="feat-item">
+    <div class="feat-icon-wrap">🛡️</div>
+    <div><h4>Higiene Total</h4><p>Tu seguridad es primero</p></div>
+  </div>
+  <div class="feat-item">
+    <div class="feat-icon-wrap">🌸</div>
+    <div><h4>Ambiente Exclusivo</h4><p>Relájate y disfruta</p></div>
+  </div>
+</div>
+
+<!-- SERVICIOS -->
+<section id="servicios">
+  <div class="servicios-layout">
+    <div class="servicios-left">
+      <p class="sec-tag">Nuestros Servicios</p>
+      <h2>Todo lo que necesitas,<br><em>en un solo lugar</em></h2>
+      <button class="btn-ver-servicios">
+        Ver Todos los Servicios →
+      </button>
+    </div>
+    <div>
+      <div class="servicios-grid">
+        <div class="serv-card">
+          <img class="serv-card-img" src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=400&q=80" alt="Uñas">
+          <div class="serv-card-overlay"></div>
+          <div class="serv-card-content">
+            <h3>Uñas</h3>
+            <p>Acrílicas, Gel, Polygel y más</p>
+          </div>
+        </div>
+        <div class="serv-card">
+          <img class="serv-card-img" src="https://images.unsplash.com/photo-1562322140-8baeececf3df?w=400&q=80" alt="Pestañas">
+          <div class="serv-card-overlay"></div>
+          <div class="serv-card-content">
+            <h3>Pestañas</h3>
+            <p>Extensiones, Lifting y Volumen</p>
+          </div>
+        </div>
+        <div class="serv-card">
+          <img class="serv-card-img" src="https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?w=400&q=80" alt="Cejas">
+          <div class="serv-card-overlay"></div>
+          <div class="serv-card-content">
+            <h3>Cejas</h3>
+            <p>Diseño, Depilación y Henna</p>
+          </div>
+        </div>
+        <div class="serv-card">
+          <img class="serv-card-img" src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=400&q=80" alt="Maquillaje">
+          <div class="serv-card-overlay"></div>
+          <div class="serv-card-content">
+            <h3>Maquillaje</h3>
+            <p>Social, Profesional y Novias</p>
+          </div>
+        </div>
+      </div>
+      <div class="servicios-grid-2">
+        <div class="serv-neon">
+          <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=400&q=80" alt="Ambiente">
+        </div>
+        <div class="serv-card">
+          <img class="serv-card-img" src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=400&q=80" alt="Faciales">
+          <div class="serv-card-overlay"></div>
+          <div class="serv-card-content">
+            <h3>Faciales</h3>
+            <p>Limpieza, Hidratación y Rejuvenecimiento</p>
+          </div>
+        </div>
+        <div class="serv-card">
+          <img class="serv-card-img" src="https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?w=400&q=80" alt="Depilación">
+          <div class="serv-card-overlay"></div>
+          <div class="serv-card-content">
+            <h3>Depilación</h3>
+            <p>Cera, Láser y Facial</p>
+          </div>
+        </div>
+        <div class="serv-card">
+          <img class="serv-card-img" src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?w=400&q=80" alt="Micropigmentación">
+          <div class="serv-card-overlay"></div>
+          <div class="serv-card-content">
+            <h3>Micropigmentación</h3>
+            <p>Cejas, Labios y Eye-liner</p>
+          </div>
+        </div>
+        <div class="serv-card">
+          <img class="serv-card-img" src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=400&q=80" alt="Masajes">
+          <div class="serv-card-overlay"></div>
+          <div class="serv-card-content">
+            <h3>Masajes</h3>
+            <p>Relajantes, Reductores y Drenaje</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROMOCIONES -->
+<section id="promos">
+  <div class="promos-layout">
+    <div class="promos-left">
+      <p class="sec-tag">Promociones Especiales</p>
+      <h2>Porque <em>consentirte</em><br>siempre es buena idea</h2>
+    </div>
+    <div class="promos-slider">
+      <div class="promo-card">
+        <img class="promo-card-img" src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=400&q=80" alt="Promo Uñas">
+        <div class="promo-card-body">
+          <p class="promo-label">Combo Completo</p>
+          <p class="promo-name">Uñas + Pestañas</p>
+          <p class="promo-desc">Servicio completo con las mejores técnicas</p>
+          <div class="promo-prices">
+            <span class="promo-price-new">49.99€</span>
+            <span class="promo-price-old">70.00€</span>
+          </div>
+          <span class="promo-save">¡Ahorra 28%!</span>
+        </div>
+      </div>
+      <div class="promo-card">
+        <img class="promo-card-img" src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=400&q=80" alt="Promo Facial">
+        <div class="promo-card-body">
+          <p class="promo-label">+ Mascarilla LED</p>
+          <p class="promo-name">Limpieza Facial</p>
+          <p class="promo-desc">Limpieza profunda con tecnología LED</p>
+          <div class="promo-prices">
+            <span class="promo-price-new">35.00€</span>
+            <span class="promo-price-old">50.00€</span>
+          </div>
+          <span class="promo-save">¡Ahorra 30%!</span>
+        </div>
+      </div>
+      <div class="promo-card">
+        <img class="promo-card-img" src="https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?w=400&q=80" alt="Promo Cejas">
+        <div class="promo-card-body">
+          <p class="promo-label">+ Henna</p>
+          <p class="promo-name">Diseño de Cejas</p>
+          <p class="promo-desc">Diseño personalizado con henna natural</p>
+          <div class="promo-prices">
+            <span class="promo-price-new">20.00€</span>
+            <span class="promo-price-old">30.00€</span>
+          </div>
+          <span class="promo-save">¡Ahorra 33%!</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERÍA -->
+<section id="galeria">
+  <div class="galeria-header">
+    <div>
+      <p class="sec-tag">Instagram</p>
+      <h2>Inspírate con<br>nuestro trabajo</h2>
+      <button class="btn-insta">
+        Ver más en Instagram
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="galeria-grid">
+    <div class="gal-item"><img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=300&q=80" alt="Uñas"></div>
+    <div class="gal-item"><img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?w=300&q=80" alt="Pestañas"></div>
+    <div class="gal-item"><img src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=300&q=80" alt="Maquillaje"></div>
+    <div class="gal-item"><img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=300&q=80" alt="Facial"></div>
+    <div class="gal-item"><img src="https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?w=300&q=80" alt="Cejas"></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="footer">
+  <div class="footer-grid">
+    <div class="f-brand">
+      <div class="f-logo">
+        <div class="f-logo-icon">💅</div>
+        <div>
+          <div class="f-logo-name">Luxé <span>Nails</span></div>
+          <div class="f-logo-sub">Beauty Studio</div>
+        </div>
+      </div>
+      <p>Realzamos tu belleza con amor, dedicación y los mejores productos. Tu confianza, nuestro mayor logro.</p>
+      <div class="f-socials">
+        <a class="f-social" href="#">📷</a>
+        <a class="f-social" href="#">📘</a>
+        <a class="f-social" href="#">🎵</a>
+        <a class="f-social" href="#">💬</a>
+      </div>
+    </div>
+    <div class="f-col">
+      <h4>Enlaces Rápidos</h4>
+      <a href="#">Inicio</a>
+      <a href="#">Servicios</a>
+      <a href="#">Promociones</a>
+      <a href="#">Galería</a>
+      <a href="#">Nosotros</a>
+      <a href="#">Contacto</a>
+    </div>
+    <div class="f-col">
+      <h4>Servicios</h4>
+      <a href="#">Uñas</a>
+      <a href="#">Pestañas</a>
+      <a href="#">Cejas</a>
+      <a href="#">Maquillaje</a>
+      <a href="#">Faciales</a>
+      <a href="#">Masajes</a>
+    </div>
+    <div class="f-col">
+      <h4>Contacto</h4>
+      <div class="f-contact-item">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <p>Av. Principal, Centro Comercial Belleza, Local 12</p>
+      </div>
+      <div class="f-contact-item">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.65 3.38 2 2 0 0 1 3.62 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.6a16 16 0 0 0 6 6l.96-.96a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.5 16z"/></svg>
+        <p>+1 (909) 123-4567</p>
+      </div>
+      <div class="f-contact-item">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        <p>info@luxenails.com</p>
+      </div>
+      <div class="f-contact-item">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <p>Lun – Sáb: 9:00 AM – 8:00 PM<br>Dom: 10:00 AM – 5:00 PM</p>
+      </div>
+    </div>
+    <div class="f-col">
+      <h4>Sé parte de Luxé</h4>
+      <p style="font-size:12px;margin-bottom:12px;">Recibe promociones exclusivas y tips de belleza.</p>
+      <div class="f-newsletter-form">
+        <input type="email" placeholder="Tu correo electrónico">
+        <button>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2024 <span>Luxé Nails Beauty Studio</span>. Todos los derechos reservados.</p>
+    <p>Diseñado con <span>♥</span> para realzar tu belleza</p>
+  </div>
+</footer>
+
+<script>
+const nav = document.getElementById('navbar') || document.querySelector('nav');
+window.addEventListener('scroll', () => {
+  if(nav) nav.classList.toggle('scrolled', window.scrollY > 60);
+});
+</script>
+</body>
+</html>
